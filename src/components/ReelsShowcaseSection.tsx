@@ -408,16 +408,10 @@ export function ReelsShowcaseSection({ images, gallery }: ReelsShowcaseSectionPr
                     </svg>
                   </span>
 
-                  {/* Bottom Dark Scrim + Plain Left-Aligned Title & Stats Text */}
+                  {/* Bottom Dark Scrim + Plain Left-Aligned Title */}
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-4 pb-4 pt-16 text-left">
                     <p className="text-[14px] font-semibold leading-snug tracking-tight text-white sm:text-[15.5px]">
                       {reel.title}
-                    </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-[11.5px] font-normal text-white/90 sm:text-[12px]">
-                      <span className="text-[8.5px]" aria-hidden="true">
-                        ▶
-                      </span>
-                      <span>{reel.statsLabel}</span>
                     </p>
                   </div>
                 </button>
@@ -490,7 +484,7 @@ export function ReelsShowcaseSection({ images, gallery }: ReelsShowcaseSectionPr
               <div className="flex items-center justify-between gap-3 border-t border-[#2D2418] bg-[#14100A] px-4 py-3">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F2DC84]">
-                    {activeReel.city} · {activeReel.statsLabel}
+                    {activeReel.city}
                   </p>
                   <p className="font-serif text-[17px] text-white">
                     {activeReel.title}
