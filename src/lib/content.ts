@@ -61,45 +61,128 @@ export interface Testimonial {
   city: string;
 }
 
-export interface JournalEntry {
-  category: string;
-  readTime: string;
+export interface InstagramReelItem {
+  id: string;
   title: string;
-  excerpt: string;
-  image: string;
+  city: string;
+  statsLabel: string;
   alt: string;
-  date: string;
+  posterKey: string;
+  posterUrl?: string;
+  reelUrl?: string;
+  videoUrl?: string;
+  playbackRate?: number;
+  featured?: boolean;
 }
 
+/**
+ * 4 Real Instagram Reels for Interiors by Vivek Kapoor (@interiorsby_vivekkapoor & @vivekkapoor.official).
+ * Videos are served locally from `public/videos/` for instant continuous muted autoplay loops.
+ * Update `statsLabel` below if you want to display exact Instagram Insights play/view counts.
+ */
+export const INSTAGRAM_REELS: InstagramReelItem[] = [
+  {
+    id: "reel-1",
+    title: "Paschim Vihar Turnkey Tour",
+    city: "Delhi NCR",
+    statsLabel: "158 likes",
+    alt: "Residential and Salon turnkey walkthrough reel by Interiors by Vivek Kapoor",
+    posterKey: "hero-atelier",
+    posterUrl: "/videos/reel-1.webp",
+    videoUrl: "/videos/reel-1.mp4",
+    reelUrl: "https://www.instagram.com/reel/DZPQ_EuygvR/",
+  },
+  {
+    id: "reel-2",
+    title: "Terracotta & Salon Tour",
+    city: "@interiorsby_vivekkapoor",
+    statsLabel: "6,018 likes",
+    alt: "Luxury turnkey salon walkthrough reel by Interiors by Vivek Kapoor",
+    posterKey: "project-white-pavilion",
+    posterUrl: "/videos/reel-2.webp",
+    videoUrl: "/videos/reel-2.mp4",
+    reelUrl: "https://www.instagram.com/reel/DgsHUS7yMcC/",
+  },
+  {
+    id: "reel-3",
+    title: "On-Site Brick & Arch Reveal",
+    city: "Turnkey Execution",
+    statsLabel: "235 likes",
+    alt: "On-site terracotta tiles and arches execution reel by Vivek Kapoor",
+    posterKey: "project-penthouse-aurum",
+    posterUrl: "/videos/reel-3.webp",
+    videoUrl: "/videos/reel-3.mp4",
+    reelUrl: "https://www.instagram.com/reel/DhGGzGfyeTT/",
+  },
+  {
+    id: "reel-4",
+    title: "Empty Space to Luxury Salon",
+    city: "@vivekkapoor.official",
+    statsLabel: "3,023 likes",
+    alt: "Before and after turnkey salon interior transformation reel by Vivek Kapoor",
+    posterKey: "service-hospitality",
+    posterUrl: "/videos/reel-4.webp",
+    videoUrl: "/videos/reel-4.mp4",
+    reelUrl: "https://www.instagram.com/vivekkapoor.official/reel/DYzxKO6zFRT/",
+  },
+];
+
 export const BRAND = {
-  name: "interior design studio",
-  monogram: "IDS",
-  tagline: "Pure architectural clarity. Refined metallic permanence.",
-  email: "atelier@interiordesignstudio.co",
-  bookingEmail: "atelier@interiordesignstudio.co",
-  phone: "+91 22 4890 1200",
+  name: "Interiors by Vivek Kapoor",
+  monogram: "IVK",
+  tagline:
+    "20+ years of Residential & Commercial Turnkey Interior Design across Pitampura, Delhi NCR, Bangalore, Hyderabad, Surat & Nagpur.",
+  email: "vivekkapoor.vkp@gmail.com",
+  bookingEmail: "vivekkapoor.vkp@gmail.com",
+  phone: "+91 88607 65765",
   whatsappUrl:
-    "https://wa.me/912248901200?text=Hello%20interior%20design%20studio%2C%20I%20would%20like%20to%20book%20a%20consultation.",
-  instagramUrl: "https://instagram.com/interiordesignstudio",
-  linkedinUrl: "https://linkedin.com/company/interiordesignstudio",
-  cities: ["Mumbai", "New Delhi", "London", "Milan"],
-  logoPath: "/images/logo-mark.png",
+    "https://wa.me/918860765765?text=Hello%20Interiors%20by%20Vivek%20Kapoor%2C%20I%20would%20like%20to%20book%20a%20turnkey%20interior%20design%20consultation.",
+  instagramUrl: "https://instagram.com/interiorsby_vivekkapoor",
+  youtubeUrl: "https://youtube.com/channel/UCpWTbqmp6c6Lh6ma1b7Xr9A",
+  linkedinUrl: "https://linkedin.com/company/interiors-by-vivek-kapoor",
+  cities: [
+    "Pitampura, Delhi NCR",
+    "Bangalore",
+    "Hyderabad",
+    "Surat",
+    "Nagpur",
+  ],
+  logoPath: "/images/logo-mark.webp",
 } as const;
 
+export const PAN_INDIA_MARQUEE_PRIMARY = [
+  "Pitampura · Delhi NCR",
+  "Bangalore",
+  "Hyderabad",
+  "Nagpur",
+  "Surat",
+  "Influencers & Studios",
+  "Residential 1BHK–3BHK",
+  "Commercial Turnkey",
+] as const;
+
+export const PAN_INDIA_MARQUEE_SECONDARY = [
+  { city: "Bangalore", note: "Turnkey Luxury Residences" },
+  { city: "Hyderabad", note: "Flagship Commercial & Salons" },
+  { city: "Nagpur", note: "Bespoke Villas & Ceilings" },
+  { city: "Surat", note: "Modern Suites & Joinery" },
+  { city: "Pitampura · Delhi NCR", note: "Principal Design Studio HQ" },
+  { city: "Influencers", note: "Creator Spaces & Collabs" },
+] as const;
+
 export const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#hero" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#atelier" },
+  { label: "Portfolio", href: "/#portfolio-showcase" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const STUDIO_METRICS = [
-  { target: 15, suffix: "+", value: "15+", label: "Years of Experience", note: "Since 2011" },
-  { target: 120, suffix: "+", value: "120+", label: "Completed Spaces", note: "Global commissions" },
-  { target: 18, suffix: "", value: "18", label: "Design Awards", note: "International jury honors" },
-  { target: 4, suffix: "", value: "4", label: "Atelier Cities", note: "Mumbai · Delhi · London · Milan" },
+  { target: 20, suffix: "+", value: "20+", label: "Years of Experience", note: "Turnkey Excellence" },
+  { target: 250, suffix: "+", value: "250+", label: "Completed Spaces", note: "Residential & Commercial" },
+  { target: 5, suffix: "", value: "5", label: "Major Cities", note: "Delhi NCR · Hyd · Blr · Surat · Nagpur" },
+  { target: 100, suffix: "%", value: "100%", label: "Turnkey Execution", note: "Concept to handover" },
 ] as const;
 
 export const ATELIER_SERVICES: AtelierService[] = [
@@ -113,7 +196,7 @@ export const ATELIER_SERVICES: AtelierService[] = [
     deliverables: ["Architectural Planning", "Daylight Modeling", "Ceiling Geometry"],
     timeline: "8–16 Weeks",
     image: "/images/service-architecture.png",
-    alt: "Symmetrical pure white arched corridor with recessed metallic gold light reveals",
+    alt: "Luxury turnkey interior design corridor in Pitampura Delhi NCR by Interiors by Vivek Kapoor",
   },
   {
     id: "private-residences",
@@ -125,7 +208,7 @@ export const ATELIER_SERVICES: AtelierService[] = [
     deliverables: ["Full Interior Architecture", "Kitchen & Bath Suites", "Art Curation"],
     timeline: "16–32 Weeks",
     image: "/images/service-residential.png",
-    alt: "Minimalist pure white luxury residence salon featuring curved fireplace with metallic gold trim",
+    alt: "Luxury 3BHK turnkey interior design living room in Pitampura Delhi by Vivek Kapoor",
   },
   {
     id: "boutique-hospitality",
@@ -137,7 +220,7 @@ export const ATELIER_SERVICES: AtelierService[] = [
     deliverables: ["Lobby & Arrival Design", "Guest Suite Prototyping", "Lighting Choreography"],
     timeline: "20–40 Weeks",
     image: "/images/service-hospitality.png",
-    alt: "Pure white Statuario marble boutique hotel reception desk with brushed metallic gold base",
+    alt: "Commercial office interior designer reception lobby in Delhi NCR by Interiors by Vivek Kapoor",
   },
   {
     id: "bespoke-furnishings",
@@ -149,94 +232,94 @@ export const ATELIER_SERVICES: AtelierService[] = [
     deliverables: ["Custom Furniture CAD", "Brass Hardware Fabrication", "Textile Specification"],
     timeline: "6–14 Weeks",
     image: "/images/service-bespoke.png",
-    alt: "Sculptural pure white bouclé armchair on brushed metallic gold legs centered in gallery alcove",
+    alt: "Bespoke luxury furniture and turnkey interior detailing by Interiors by Vivek Kapoor",
   },
 ];
 
 export const STACK_PROJECTS: StackProject[] = [
   {
-    id: "white-pavilion",
+    id: "n-salon-arches",
     index: "01",
-    title: "The White Pavilion",
-    location: "Malabar Hill, Mumbai",
-    typology: "Private Residence",
-    area: "8,400 sq. ft.",
+    title: "N Salon Luxe — Illuminated Arches",
+    location: "Hyderabad, India",
+    typology: "Commercial Turnkey",
+    area: "3,800 sq. ft.",
     year: "2026",
     summary:
-      "A double-height sanctuary carved in optical Statuario marble and pure lime plaster, punctuated by razor-thin brushed 24K gold brass reveals.",
+      "Warm terracotta backlit arches, bespoke brass-wire lounge seating, and green veined Indian marble flooring executed end-to-end as a flagship turnkey commission.",
     narrative:
-      "Conceived as a tranquil gallery for living, every structural wall plane was realigned to draw cool coastal zenithal light straight across zero-threshold Italian Statuario floors. Custom satin-brass shadow gaps frame doorways without heavy architraves.",
+      "Designed and delivered turnkey by Interiors by Vivek Kapoor, this Hyderabad flagship transforms architectural circulation into a rhythmic sequence of glowing arched bays anchored by custom curved emerald-marble floor inlays.",
     credits: [
-      { role: "Interior Architecture", name: "interior design studio" },
-      { role: "Lighting Choreography", name: "Atelier Lumina Milan" },
-      { role: "Stone Quarry", name: "Carrara Statuario Block #418" },
+      { role: "Turnkey Interior Design", name: "Interiors by Vivek Kapoor" },
+      { role: "Location", name: "Hyderabad · Pan-India Studio" },
+      { role: "Scope", name: "Commercial Interior Design & Execution" },
     ],
-    highlights: ["5600K Skylight Atrium", "Custom Brass Joinery", "Zero-Threshold Marble"],
+    highlights: ["LED Backlit Arches", "Emerald Marble Floor", "Custom Brass Chairs"],
     image: "/images/project-white-pavilion.png",
-    alt: "The White Pavilion pure white living lounge with sculpted marble and brushed metallic gold coffee table",
+    alt: "Turnkey Commercial Interior Design in Hyderabad by Interiors by Vivek Kapoor featuring illuminated terracotta arches and green marble",
   },
   {
-    id: "penthouse-aurum",
+    id: "amber-arch-sweep",
     index: "02",
-    title: "Penthouse Aurum",
-    location: "Mayfair, London",
-    typology: "Skyline Penthouse",
-    area: "6,200 sq. ft.",
-    year: "2025",
-    summary:
-      "Elevated dining choreography framed beneath a floating elliptical metallic gold halo chandelier—every reflection tuned for quiet daylight poise.",
-    narrative:
-      "Perched above Mayfair treetops, the dining salon centers on a monolithic honed oval table paired with crisp optical-white leather seating. An elliptical brass halo suspends seamlessly from the acoustic plaster coffer.",
-    credits: [
-      { role: "Interior Architecture", name: "interior design studio" },
-      { role: "Bespoke Metalwork", name: "Fonderia Brera, Italy" },
-      { role: "Acoustic Engineering", name: "QuietSpace London" },
-    ],
-    highlights: ["Honed Oval Monolith Table", "Elliptical Gold Halo", "Acoustic Plaster Coffer"],
-    image: "/images/project-penthouse-aurum.png",
-    alt: "Penthouse Aurum dining salon in pure white with suspended elliptical metallic gold chandelier",
-  },
-  {
-    id: "maison-lumiere",
-    index: "03",
-    title: "Maison Lumière",
-    location: "Brera District, Milan",
-    typology: "Collector Suite",
-    area: "4,900 sq. ft.",
-    year: "2025",
-    summary:
-      "A restorative primary suite where fluted white architectural panels meet delicate metallic gold shadow lines and crisp Italian percale linens.",
-    narrative:
-      "Borrowed from the meditative quietude of Swiss private wellness sanctuaries, the master volume eliminates visual hardware in favor of hand-troweled mineral fluting, slim brushed-brass inlays, and floating monolithic nightstands.",
-    credits: [
-      { role: "Interior Architecture", name: "interior design studio" },
-      { role: "Textiles & Linens", name: "Tessitura Como" },
-      { role: "Mineral Plaster", name: "Calce Verona Artisans" },
-    ],
-    highlights: ["Fluted Acoustic Wall", "Floating Stone Nightstands", "Linear Brass Sconces"],
-    image: "/images/project-maison-lumiere.png",
-    alt: "Maison Lumière pure white primary bedroom sanctuary with fluted wall and metallic gold inlay channels",
-  },
-  {
-    id: "gallery-residence",
-    index: "04",
-    title: "Gallery Residence",
-    location: "Lutyens' Delhi",
-    typology: "Architectural Villa",
-    area: "11,500 sq. ft.",
+    title: "The Amber Vault Lounge",
+    location: "Pitampura, Delhi NCR",
+    typology: "Luxury Turnkey Commission",
+    area: "4,400 sq. ft.",
     year: "2026",
     summary:
-      "Anchored by a sweeping pure-white helical stair wrapped in a continuous mirror-satin metallic gold ribbon handrail under a zenithal oculus.",
+      "Sweeping sculptural arches, custom curved tan leather banquette seating, and warm architectural cove illumination engineered for timeless poise.",
     narrative:
-      "The residence unfolds sequentially from a hushed limestone threshold into a soaring cylindrical atrium. Its centerpiece helical stair was poured in place and finished in zero-ivory lime plaster with a single continuous hand-welded brass ribbon.",
+      "Combining bespoke millwork, seamless acoustic curves, and rich natural stones, our Pitampura & Delhi NCR design team delivers turnkey residential 2BHK/3BHK homes and flagship commercial destinations with zero compromise.",
     credits: [
-      { role: "Interior Architecture", name: "interior design studio" },
-      { role: "Structural Engineering", name: "Vanguard Form Delhi" },
-      { role: "Art Advisory", name: "Kala Contemporary" },
+      { role: "Turnkey Interior Design", name: "Interiors by Vivek Kapoor" },
+      { role: "Principal Studio", name: "Pitampura, Delhi NCR" },
+      { role: "Scope", name: "Architecture, Lighting & Custom Seating" },
     ],
-    highlights: ["Sculptural Helical Stair", "Continuous Brass Ribbon", "Museum-Grade Lighting"],
+    highlights: ["Curved Banquette Seating", "Fluted Wood Joinery", "Turnkey Lighting Design"],
+    image: "/images/project-penthouse-aurum.png",
+    alt: "Luxury Turnkey Interior Designer in Delhi NCR — Amber illuminated arches and curved lounge seating by Vivek Kapoor",
+  },
+  {
+    id: "spa-wash-sanctuary",
+    index: "03",
+    title: "Bespoke Lounge & Timber Wall",
+    location: "Bangalore & Hyderabad",
+    typology: "Commercial Hospitality",
+    area: "3,200 sq. ft.",
+    year: "2025",
+    summary:
+      "Warm backlit timber display paneling paired with custom ribbed cognac lounge seating and serene acoustic lighting.",
+    narrative:
+      "Every detail—from concealed linear grazing light along walnut shelving to ergonomic leather seating proportions—reflects 20+ years of turnkey design and site execution mastery.",
+    credits: [
+      { role: "Turnkey Interior Design", name: "Interiors by Vivek Kapoor" },
+      { role: "Cities Served", name: "Delhi NCR · Bangalore · Hyderabad · Surat" },
+      { role: "Scope", name: "Turnkey Build & Custom Millwork" },
+    ],
+    highlights: ["Backlit Timber Shelving", "Custom Lounge Chairs", "Concealed Cove Lighting"],
+    image: "/images/project-maison-lumiere.png",
+    alt: "Luxury Commercial Lounge Turnkey Interior Design with warm wood paneling by Interiors by Vivek Kapoor",
+  },
+  {
+    id: "terracotta-stair-atrium",
+    index: "04",
+    title: "Terracotta & Marble Staircase",
+    location: "Delhi NCR · Pitampura",
+    typology: "Residential & Commercial",
+    area: "5,600 sq. ft.",
+    year: "2026",
+    summary:
+      "Granite treads with warm terracotta tile risers, deep green marble stair capping, bespoke wood wainscoting, and brass lantern sconces.",
+    narrative:
+      "Crafted to elevate everyday transition spaces into memorable architectural moments, featuring hand-finished plaster panels and warm metallic brass wall fixtures.",
+    credits: [
+      { role: "Turnkey Interior Design", name: "Interiors by Vivek Kapoor" },
+      { role: "Principal Studio", name: "Pitampura, Delhi NCR" },
+      { role: "Scope", name: "Turnkey Staircase & Wall Paneling" },
+    ],
+    highlights: ["Green Marble Handrail", "Terracotta Tile Risers", "Brass Wall Sconces"],
     image: "/images/project-gallery-residence.png",
-    alt: "Gallery Residence pure white helical spiral staircase with continuous metallic gold handrail",
+    alt: "Turnkey 3BHK and Commercial Staircase Interior Design in Delhi NCR by Vivek Kapoor",
   },
 ];
 
@@ -277,28 +360,12 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
 
 export const PRINCIPALS: Principal[] = [
   {
-    name: "Clara Vance",
-    role: "Founding Creative Director",
-    credentials: "M.Arch, AA School London · RIBA",
-    bio: "Leads conceptual direction and spatial rhythm, balancing gallery-grade pure white purity with disciplined metallic craftsmanship.",
-    image: "/images/principal-ananya.jpg",
-    alt: "Monochrome editorial studio portrait of Clara Vance in a tailored architectural blazer",
-  },
-  {
-    name: "Daniel Mercer",
-    role: "Principal Architect",
-    credentials: "M.Arch, Columbia GSAPP · AIA",
-    bio: "Directs structural engineering, daylight apertures, and precision fabrication tolerances across private villas and flagship clinics.",
-    image: "/images/principal-vikram.jpg",
-    alt: "Monochrome editorial studio portrait of Daniel Mercer in a structured architectural jacket",
-  },
-  {
-    name: "Elena Moreau",
-    role: "Director of Materiality",
-    credentials: "Politecnico di Milano · Furniture Guild",
-    bio: "Curates stone quarries in Carrara, bespoke satin 24K gold finishes, and sculptural upholstery exclusively for studio commissions.",
-    image: "/images/principal-elena.jpg",
-    alt: "Monochrome editorial studio portrait of Elena Moreau on a pure white backdrop",
+    name: "Vivek Kapoor",
+    role: "Founder & Principal Interior Architect",
+    credentials: "20+ Years Turnkey Experience · Pitampura, Delhi NCR · Pan-India",
+    bio: "From Blueprint to Beauty — personally directing architectural planning, luxury residential 1BHK–3BHK homes, flagship commercial salons & offices, and end-to-end site supervision across Delhi NCR, Bangalore, Hyderabad, Surat, and Nagpur.",
+    image: "/images/principal-vivek.webp",
+    alt: "Vivek Kapoor, Founder of Interiors by Vivek Kapoor, seated at an outdoor architectural studio table with laptop",
   },
 ];
 
@@ -306,42 +373,42 @@ export const MATERIAL_SWATCHES: MaterialSwatch[] = [
   {
     id: "statuario",
     code: "MAT—01",
-    name: "Honed Statuario Marble",
-    origin: "Carrara, Italy",
-    finish: "Optical matte with silver-grey veining",
-    note: "Selected block-by-block exclusively for cool pure-white luminance with zero yellow undertone.",
+    name: "Carved Terracotta & Marble",
+    origin: "Pitampura Studio · Pan-India",
+    finish: "Sculpted botanical relief & stone plinth",
+    note: "Hand-crafted architectural arch cladding anchored with emerald-green marble skirtings.",
     image: "/images/material-statuario.png",
-    alt: "Macro flat-lay of pure white Statuario marble slab inlaid with brushed metallic gold brass strip",
+    alt: "Bespoke terracotta botanical arch cladding and marble flooring by Interiors by Vivek Kapoor",
   },
   {
     id: "brass",
     code: "MAT—02",
-    name: "Brushed 24K Architectural Brass",
-    origin: "Atelier Foundry, Milan",
-    finish: "Directional satin micro-grain",
-    note: "Engineered with an invisible anti-tarnish lacquer capturing crisp champagne-to-bronze reflections.",
+    name: "Architectural Trim & Brass Sconces",
+    origin: "Custom Studio Detailing",
+    finish: "Brushed brass & fluted wall molding",
+    note: "Precision vertical molding profiles paired with warm fluted-glass brass wall sconces.",
     image: "/images/material-brass.png",
-    alt: "Macro architectural study of fluted satin brushed metallic gold brass bars on pure white",
+    alt: "Wall molding paneling and brushed brass glass sconces in Pitampura Delhi by Vivek Kapoor",
   },
   {
     id: "plaster",
     code: "MAT—03",
-    name: "Pure Optical Lime Plaster",
-    origin: "Hand-troweled, Mumbai & Verona",
-    finish: "Zero-ivory mineral matte",
-    note: "Mineral breathable plaster calibrated specifically to neutral 5600K crisp architectural white.",
+    name: "Hand-Painted Botanical Mural",
+    origin: "Artisanal Site Commission",
+    finish: "Mineral matte mural art & warm grazing",
+    note: "Custom site-executed nature artwork illuminated with sculptural upward and downward sconces.",
     image: "/images/material-plaster.png",
-    alt: "Macro photograph of fluted pure white architectural lime plaster relief with metallic gold seam",
+    alt: "Hand-painted bespoke terracotta botanical mural wall by Interiors by Vivek Kapoor",
   },
   {
     id: "oak",
     code: "MAT—04",
-    name: "Bleached Architectural Oak",
-    origin: "FSC Certified, Denmark",
-    finish: "Cool lime-washed linear grain",
-    note: "Neutralized to remove amber cast so timber joins seamlessly with white marble and gold butterfly keys.",
+    name: "Textured Stucco & Veined Stone",
+    origin: "Residential & Commercial Finish",
+    finish: "Tactile lime plaster & emerald stone",
+    note: "Warm minimalist textured plaster walls balanced against deep green marble floors and saddle leather.",
     image: "/images/material-oak.png",
-    alt: "Macro photo of cool bleached white oak slats joined by brushed metallic gold butterfly inlay",
+    alt: "Luxury textured plaster wall, sculptural seating and green marble interior by Vivek Kapoor",
   },
 ];
 
@@ -379,11 +446,6 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
 export interface GoogleReview {
   name: string;
   city: string;
@@ -392,39 +454,6 @@ export interface GoogleReview {
   timeAgo: string;
   text: string;
 }
-
-export const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: "How long does a complete residential interior project take?",
-    answer:
-      "A 1 BHK–3 BHK turnkey residence typically completes in 10–16 weeks from concept sign-off. Larger penthouses, villas, and commercial spaces range from 16–32 weeks depending on custom stone, brass, and joinery scope.",
-  },
-  {
-    question: "Do you handle both residential and commercial interiors?",
-    answer:
-      "Yes. We design private homes, penthouses, and villas (1 BHK to 5+ BHK) as well as flagship offices, luxury clinics, boutique hotels, and showrooms across India and internationally.",
-  },
-  {
-    question: "What is included in a turnkey consultation?",
-    answer:
-      "Space planning, 3D architectural visuals, lighting layout, material & quarry sourcing, custom furniture fabrication, full site supervision, and final styling—managed by one principal-led team.",
-  },
-  {
-    question: "How do I book a consultation for my BHK or office?",
-    answer:
-      "Click the golden 'Book a Consultation' button, select your BHK / Commercial configuration, and enter your contact details. Your brief is sent straight to our studio email and our team replies within 24 hours.",
-  },
-  {
-    question: "Can I supply my own reference photos for the design direction?",
-    answer:
-      "Absolutely. We build bespoke mood boards and spatial concepts around your lifestyle, architectural references, and preferred material palette.",
-  },
-  {
-    question: "How do you maintain quality and timeline transparency?",
-    answer:
-      "Every commission follows four milestone phases with written BOQs, sample sign-offs under natural daylight, and weekly progress documentation before handover.",
-  },
-];
 
 export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
@@ -474,38 +503,5 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     timeAgo: "5 months ago",
     text: "They maximized every inch of our 2 BHK without clutter. Storage is seamless, light flows effortlessly, and the gold hardware touches feel genuinely timeless.",
-  },
-];
-
-export const JOURNAL_ENTRIES: JournalEntry[] = [
-  {
-    category: "Lighting",
-    readTime: "4 min read",
-    title: "Why Pure 5600K Optical White Transforms Spatial Calm",
-    excerpt:
-      "Comparing neutral daylight reflectance against warm ivory palettes inside contemporary residential galleries.",
-    image: "/images/service-architecture.png",
-    alt: "Pure white architectural arched corridor illuminated by cool neutral daylight",
-    date: "November 2026",
-  },
-  {
-    category: "Materiality",
-    readTime: "5 min read",
-    title: "The Discipline of Metallic Gold Without Excess",
-    excerpt:
-      "How directional satin brushing and 3mm shadow-gap brass reveals achieve timeless specular grace.",
-    image: "/images/material-brass.png",
-    alt: "Brushed metallic gold architectural fluted brass study on pure white",
-    date: "October 2026",
-  },
-  {
-    category: "Architecture",
-    readTime: "6 min read",
-    title: "Choreographing the Threshold: From Street to Sanctuary",
-    excerpt:
-      "Lessons borrowed from serene luxury dermatology sanctuaries applied to private residential arrival halls.",
-    image: "/images/project-gallery-residence.png",
-    alt: "Sculptural pure white spiral staircase with continuous metallic gold handrail",
-    date: "September 2026",
   },
 ];

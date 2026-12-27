@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Check, ChevronDown, Menu, X } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/lib/content";
@@ -16,6 +17,7 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [aboutBarOpen, setAboutBarOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [atBottom, setAtBottom] = useState(false);
 
   // Smooth scroll progress for the golden sticky-header progress arrow line
@@ -28,15 +30,29 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
   const lineWidth = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+    let rafId = 0;
+    const updateScrollState = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const nextScrolled = y > 36;
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
-      setAtBottom(maxScroll > 120 && window.scrollY >= maxScroll - 40);
+      const nextBottom = maxScroll > 120 && y >= maxScroll - 40;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      setAtBottom((prev) => (prev === nextBottom ? prev : nextBottom));
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,7 +68,7 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{
-          delay: 0.08,
+          delay: 0.36,
           duration: HERO_SEQUENCE.header.duration,
           ease: EASE_ARCHITECTURAL,
         }}
@@ -64,23 +80,23 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
       >
         <div className="flex h-[74px] w-full items-center justify-between pl-3 pr-4 sm:pl-5 sm:pr-6 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-4 lg:pl-5 lg:pr-8">
           {/* Flush Left: Jewel-Framed Premium Logo + 'Luxury Interior Design Studio' */}
-          <a
-            href="#hero"
+          <Link
+            href="/#hero"
             onClick={() => setAboutBarOpen(false)}
             className="group flex shrink-0 items-center gap-2.5 justify-self-start focus:outline-none sm:gap-3"
-            aria-label="Luxury Interior Design Studio home"
+            aria-label="Interiors by Vivek Kapoor home"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.86 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.72, ease: EASE_ARCHITECTURAL }}
-              className="logo-crest-premium shrink-0"
+              className="logo-crest-premium shrink-0 rounded-full"
             >
-              <div className="logo-crest-inner flex h-[40px] w-[40px] items-center justify-center sm:h-[46px] sm:w-[46px]">
+              <div className="logo-crest-inner flex h-[38px] w-[38px] items-center justify-center rounded-full sm:h-[46px] sm:w-[46px]">
                 <BrandMark
                   logoSrc={logoSrc}
-                  size={42}
-                  className="h-[36px] w-[36px] sm:h-[42px] sm:w-[42px]"
+                  size={44}
+                  className="h-[34px] w-[34px] sm:h-[42px] sm:w-[42px]"
                 />
               </div>
             </motion.div>
@@ -89,15 +105,15 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.14, duration: 0.68, ease: EASE_ARCHITECTURAL }}
-                className="text-gold-hero-sharp font-serif text-[16px] font-semibold tracking-[0.04em] whitespace-nowrap sm:text-[19px] xl:text-[22px]"
+                className="text-gold-hero-sharp font-serif text-[14.5px] font-semibold tracking-[0.03em] whitespace-nowrap min-[390px]:text-[16px] sm:text-[19px] sm:tracking-[0.04em] xl:text-[22px]"
               >
-                Luxury Interior Design Studio
+                Interiors by Vivek Kapoor
               </motion.span>
-              <span className="mt-1 hidden text-[8px] font-semibold uppercase tracking-[0.32em] text-[#7A5610] sm:block">
-                Bespoke Architecture · Interiors
+              <span className="mt-1 hidden text-[8px] font-semibold uppercase tracking-[0.28em] text-[#7A5610] sm:block">
+                Pitampura · Delhi NCR · Turnkey
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Center: Clean Single-Page Nav */}
           <nav
@@ -111,7 +127,10 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
                     key={link.label}
                     type="button"
                     aria-expanded={aboutBarOpen}
-                    onClick={() => setAboutBarOpen((prev) => !prev)}
+                    onClick={() => {
+                      setServicesOpen(false);
+                      setAboutBarOpen((prev) => !prev);
+                    }}
                     className={`group relative inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
                       aboutBarOpen
                         ? "text-[#7A5610]"
@@ -134,16 +153,85 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
                   </button>
                 );
               }
+              if (link.label === "Services") {
+                return (
+                  <div
+                    key={link.label}
+                    className="relative"
+                    onMouseEnter={() => setServicesOpen(true)}
+                    onMouseLeave={() => setServicesOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      onClick={() => {
+                        setAboutBarOpen(false);
+                        setServicesOpen((prev) => !prev);
+                      }}
+                      className={`group relative inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
+                        servicesOpen
+                          ? "text-[#7A5610]"
+                          : "text-[#1A1A1A] hover:text-[#7A5610]"
+                      }`}
+                    >
+                      <span>Services</span>
+                      <ChevronDown
+                        className={`h-3 w-3 transition-transform duration-300 ${
+                          servicesOpen ? "rotate-180 text-[#7A5610]" : ""
+                        }`}
+                      />
+                      <span
+                        className={`bg-gold-hairline absolute -bottom-1.5 left-0 h-[1px] w-full origin-left transition-transform duration-400 ${
+                          servicesOpen
+                            ? "scale-x-100"
+                            : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {servicesOpen ? (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 6 }}
+                          transition={{ duration: 0.22, ease: EASE_ARCHITECTURAL }}
+                          className="gold-frame absolute left-1/2 top-full z-50 mt-3 w-56 -translate-x-1/2 bg-white py-2 shadow-xl"
+                        >
+                          {[
+                            { label: "Residential Turnkey", href: "/#atelier" },
+                            { label: "Commercial & Salons", href: "/#atelier" },
+                            { label: "Turnkey Process", href: "/#methodology" },
+                            { label: "Material Atelier", href: "/#materials" },
+                          ].map((item) => (
+                            <Link
+                              key={item.label}
+                              href={item.href}
+                              onClick={() => setServicesOpen(false)}
+                              className="block px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#1A1A1A] transition-colors hover:bg-[#FAF7EF] hover:text-[#7A5610]"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setAboutBarOpen(false)}
+                  onClick={() => {
+                    setAboutBarOpen(false);
+                    setServicesOpen(false);
+                  }}
                   className="group relative whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] text-[#1A1A1A] transition-colors duration-300 hover:text-[#7A5610]"
                 >
                   {link.label}
                   <span className="bg-gold-hairline absolute -bottom-1.5 left-0 h-[1px] w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -246,14 +334,14 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
               </div>
 
               <div className="flex items-center gap-2.5">
-                <a
-                  href="#about"
+                <Link
+                  href="/#about"
                   onClick={() => setAboutBarOpen(false)}
                   className="inline-flex items-center gap-1 border border-[#D4AF37]/55 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#F2DC84] hover:border-[#FCF0A8] hover:text-white"
                 >
                   <span>Full About</span>
                   <ArrowDown className="h-3 w-3" />
-                </a>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setAboutBarOpen(false)}
@@ -328,7 +416,7 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
                       </span>
                     </button>
                   ) : (
-                    <a
+                    <Link
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
                       className="group flex items-baseline justify-between border-b border-[#D4DCE6] pb-3.5"
@@ -339,7 +427,7 @@ export function Navbar({ logoSrc, onOpenBooking }: NavbarProps) {
                       <span className="text-[11px] font-medium tracking-[0.2em] text-[#8A6414]">
                         0{idx + 1}
                       </span>
-                    </a>
+                    </Link>
                   )}
                 </motion.div>
               ))}

@@ -130,11 +130,21 @@ export function ManifestoSection() {
           className="mx-auto mt-10 max-w-[640px] text-center"
         >
           <p className="text-[14px] font-light leading-[1.85] text-[#404040] sm:text-[15px]">
-            Inspired by the tranquil precision of flagship architectural clinics and
-            Milanese galleries, our practice pairs{" "}
-            <span className="font-medium text-[#0B0B0B]">#FFFFFF pure light surfaces</span>{" "}
-            with brushed satin bullion brass—never ivory, never excess, built strictly
-            for timeless clarity.
+            Led by{" "}
+            <span className="font-medium text-[#0B0B0B]">
+              Interiors by Vivek Kapoor
+            </span>{" "}
+            with <span className="font-medium text-[#0B0B0B]">20+ years</span>{" "}
+            of experience as a trusted{" "}
+            <span className="font-medium text-[#0B0B0B]">
+              luxury interior designer in Pitampura
+            </span>{" "}
+            and{" "}
+            <span className="font-medium text-[#0B0B0B]">
+              turnkey interior designer in Delhi NCR
+            </span>
+            , delivering end-to-end residential and commercial interior design
+            across Delhi, Hyderabad, Bangalore, Surat, and Nagpur.
           </p>
         </div>
 

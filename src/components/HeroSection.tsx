@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { EASE_ARCHITECTURAL, EASE_SHUTTER, HERO_SEQUENCE } from "@/lib/motion";
+import { EASE_ARCHITECTURAL, EASE_SHUTTER } from "@/lib/motion";
 import { EditorialPlate } from "./EditorialPlate";
 
 interface HeroSectionProps {
@@ -31,13 +31,13 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
       aria-label="interior design studio hero"
       className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white pt-[74px]"
     >
-      {/* Full-Bleed Animated Background Reveal Layer — Top-to-Bottom Wipe */}
+      {/* Full-Bleed Animated Background Reveal Layer — Top-to-Bottom Wipe As Curtain Parts */}
       <motion.div
         initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
         animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
         transition={{
-          delay: 0.0,
-          duration: 1.05,
+          delay: 0.28,
+          duration: 0.98,
           ease: EASE_SHUTTER,
         }}
         style={{ y: bgY, scale: bgScaleScroll }}
@@ -47,7 +47,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
           initial={{ scale: 1.06 }}
           animate={{ scale: 1 }}
           transition={{
-            delay: HERO_SEQUENCE.imageScale.delay,
+            delay: 0.28,
             duration: 1.35,
             ease: EASE_ARCHITECTURAL,
           }}
@@ -56,7 +56,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
           <EditorialPlate
             src={heroSrc}
             slot="hero-atelier"
-            alt="Luxury pure white architectural living gallery with metallic gold ring chandelier"
+            alt="Luxury 3BHK Turnkey Interior Design in Pitampura Delhi NCR by Interiors by Vivek Kapoor"
             priority
           />
         </motion.div>
@@ -79,7 +79,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
               transition={{
-                delay: 0.42,
+                delay: 0.56,
                 duration: 0.78,
                 ease: EASE_ARCHITECTURAL,
               }}
@@ -93,7 +93,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
               transition={{
-                delay: 0.58,
+                delay: 0.7,
                 duration: 0.8,
                 ease: EASE_ARCHITECTURAL,
               }}
@@ -107,7 +107,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
               transition={{
-                delay: 0.74,
+                delay: 0.84,
                 duration: 0.86,
                 ease: EASE_ARCHITECTURAL,
               }}
@@ -119,22 +119,27 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
           </span>
         </h1>
 
-        {/* Step 4: Clean Luxury Serif Sub-Heading — Stylish Black Text, Zero Box or Effect */}
+        {/* Step 4: Plain Luxury Serif Sub-Heading — High-Contrast White + Bright Gold Highlight, Zero Box */}
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            delay: 0.94,
+            delay: 1.0,
             duration: 0.7,
             ease: EASE_ARCHITECTURAL,
           }}
           style={{
-            textShadow: "0 1px 2px rgba(255,255,255,0.82)",
+            textShadow:
+              "0 2px 14px rgba(0,0,0,0.96), 0 1px 3px rgba(0,0,0,0.98)",
           }}
-          className="font-serif mt-7 max-w-[650px] text-[19.5px] font-semibold italic leading-[1.58] tracking-[0.02em] text-[#090909] sm:text-[23.5px]"
+          className="font-serif mt-6 max-w-[660px] text-[17px] font-semibold leading-[1.56] tracking-[0.02em] text-white sm:mt-7 sm:text-[23.5px]"
         >
-          Luxury residential sanctuaries &amp; bespoke commercial interiors —
-          sculpted for timeless, elevated living.
+          <span className="italic text-[#FFE270]">
+            Turnkey Interior Designer in Delhi NCR
+          </span>{" "}
+          — 20+ years in luxury Residential (1BHK, 2BHK, 3BHK &amp; Villas) and
+          Commercial interior design across Pitampura, Bangalore, Hyderabad,
+          Surat &amp; Nagpur.
         </motion.p>
 
         {/* Step 5: High-Converting Dual CTAs */}
@@ -142,7 +147,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            delay: 1.12,
+            delay: 1.14,
             duration: 0.68,
             ease: EASE_ARCHITECTURAL,
           }}
@@ -158,7 +163,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
           </button>
 
           <a
-            href="#portfolio"
+            href="#portfolio-showcase"
             className="gold-frame btn-gold-outline flex w-full items-center justify-center gap-2.5 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.24em] sm:w-auto"
           >
             <span>Explore Portfolio</span>
@@ -171,7 +176,7 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          delay: 1.24,
+          delay: 1.26,
           duration: 0.7,
           ease: EASE_ARCHITECTURAL,
         }}

@@ -429,6 +429,61 @@ body {
   transform: translateX(120%);
 }
 
+/* Shimmering Continuous Gleam CTA Button ('Chak Chak' Metallic Gold) */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(
+    115deg,
+    #8c6111 0%,
+    #cf9e2e 22%,
+    #fff3b0 46%,
+    #ffffff 50%,
+    #f6de7e 56%,
+    #c69324 78%,
+    #8c6111 100%
+  );
+  background-size: 240% 100%;
+  color: #0b0b0b;
+  border: 1px solid rgba(252, 240, 168, 0.85);
+  box-shadow:
+    0 10px 28px -8px rgba(212, 175, 55, 0.65),
+    0 0 18px -4px rgba(248, 232, 154, 0.55);
+  animation:
+    gold-sheen 3.6s linear infinite,
+    shimmer-halo 2.8s ease-in-out infinite;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.82) 48%,
+    rgba(255, 248, 200, 0.72) 54%,
+    transparent 82%
+  );
+  transform: translateX(-130%);
+  animation: logo-sweep 3s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer-halo {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 24px -8px rgba(212, 175, 55, 0.55),
+      0 0 14px -4px rgba(248, 232, 154, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 14px 36px -6px rgba(212, 175, 55, 0.85),
+      0 0 26px -2px rgba(252, 240, 168, 0.82);
+  }
+}
+
 /* Metallic Outline Button */
 .btn-gold-outline {
   position: relative;
@@ -456,14 +511,36 @@ body {
   }
 }
 
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll 34s linear infinite;
+  animation-play-state: running;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-reverse 36s linear infinite;
+  animation-play-state: running;
+}
+
+.animate-marquee:hover,
+.animate-marquee:active,
+.animate-marquee-reverse:hover,
+.animate-marquee-reverse:active {
+  animation-play-state: running;
 }
 
 /* Subtle Gold Specular Sweep */
@@ -509,6 +586,67 @@ body {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
+/* Minimalistic Pure-CSS Sticky Left Header & Scroll-Driven Rise Effects */
+.sticky-section-rail {
+  position: sticky;
+  top: 74px;
+  z-index: 20;
+  background-color: rgba(247, 248, 250, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+  .sticky-section-rail {
+    top: 104px;
+    align-self: start;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.css-rise-item {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.css-reels-rise {
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes css-scroll-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .css-rise-item {
+    animation: css-scroll-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 16%;
+  }
+
+  .css-reels-rise {
+    animation: css-scroll-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 14%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .text-gold-metallic,
   .text-gold-hero-sharp,
@@ -519,8 +657,14 @@ body {
   .popup-gold-glow,
   .popup-gold-shimmer,
   .btn-gold-primary,
+  .btn-gold-shimmer,
+  .btn-gold-shimmer::after,
   .animate-marquee,
-  .animate-scroll-line {
+  .animate-marquee-reverse,
+  .animate-scroll-line,
+  .css-rise-item,
+  .css-reels-rise,
+  .sticky-rail-heading {
     animation: none !important;
   }
 

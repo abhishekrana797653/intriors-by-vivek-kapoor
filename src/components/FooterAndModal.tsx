@@ -13,7 +13,10 @@ interface FooterSectionProps {
   onOpenBooking: (preset?: { source?: string }) => void;
 }
 
-export function FooterSection({ logoSrc, onOpenBooking }: FooterSectionProps) {
+export function FooterSection({
+  logoSrc,
+  onOpenBooking,
+}: FooterSectionProps) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -65,11 +68,11 @@ export function FooterSection({ logoSrc, onOpenBooking }: FooterSectionProps) {
             <div className="flex items-center gap-3">
               <BrandMark logoSrc={logoSrc} size={40} />
               <div>
-                <p className="font-serif text-[23px] font-medium tracking-[0.05em] text-[#0B0B0B]">
+                <p className="font-serif text-[23px] font-medium tracking-[0.04em] text-[#0B0B0B]">
                   {BRAND.name}
                 </p>
-                <p className="text-[9px] uppercase tracking-[0.28em] text-[#7A5610]">
-                  Optical White · Metallic Gold
+                <p className="text-[9px] uppercase tracking-[0.26em] text-[#7A5610]">
+                  Pitampura · Delhi NCR · Turnkey
                 </p>
               </div>
             </div>
@@ -77,8 +80,22 @@ export function FooterSection({ logoSrc, onOpenBooking }: FooterSectionProps) {
               {BRAND.tagline}
             </p>
             <div className="mt-5 space-y-1 text-[13px] text-[#262626]">
-              <p>{BRAND.email}</p>
-              <p>{BRAND.phone}</p>
+              <p>
+                <a
+                  href={`mailto:${BRAND.bookingEmail}`}
+                  className="transition-colors hover:text-[#7A5610]"
+                >
+                  {BRAND.email}
+                </a>
+              </p>
+              <p>
+                <a
+                  href="tel:+918860765765"
+                  className="transition-colors hover:text-[#7A5610]"
+                >
+                  {BRAND.phone}
+                </a>
+              </p>
             </div>
             {/* Logo-Only Social Links: LinkedIn, Instagram, WhatsApp & Mail */}
             <div className="mt-6 flex items-center gap-2.5" aria-label="Social media links">
@@ -122,6 +139,18 @@ export function FooterSection({ logoSrc, onOpenBooking }: FooterSectionProps) {
                 </svg>
               </a>
               <a
+                href={BRAND.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                title="YouTube"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C99B2E]/60 bg-[#0F1829] text-[#F2DC84] transition-colors hover:border-[#F8E89A] hover:text-white"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.6 15.57V8.43L15.82 12 9.6 15.57Z" />
+                </svg>
+              </a>
+              <a
                 href={`mailto:${BRAND.bookingEmail}`}
                 aria-label="Email"
                 title="Email"
@@ -152,13 +181,14 @@ export function FooterSection({ logoSrc, onOpenBooking }: FooterSectionProps) {
 
           <div className="md:col-span-3">
             <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#7A5610]">
-              Ateliers
+              Locations Served
             </span>
             <ul className="mt-5 space-y-2.5 text-[13px] font-light text-[#404040]">
-              <li>Mumbai — Kala Ghoda Gallery</li>
-              <li>New Delhi — Mehrauli Design Mile</li>
-              <li>London — Mount Street, Mayfair</li>
-              <li>Milan — Via Brera Showroom</li>
+              <li>Pitampura, Delhi NCR (Head Studio)</li>
+              <li>Bangalore</li>
+              <li>Hyderabad</li>
+              <li>Surat</li>
+              <li>Nagpur</li>
             </ul>
           </div>
 
@@ -200,7 +230,7 @@ export function FooterSection({ logoSrc, onOpenBooking }: FooterSectionProps) {
         {/* Bottom Legal Line */}
         <div className="flex flex-col items-center justify-between gap-3 pt-8 text-[11px] font-light tracking-[0.12em] text-[#666666] sm:flex-row">
           <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-          <p>Frontend Monograph Edition · Pure #FFFFFF &amp; Metallic Gold</p>
+          <p>Residential &amp; Commercial Turnkey Interior Design</p>
         </div>
       </div>
     </footer>
@@ -213,38 +243,22 @@ interface BookingModalProps {
   onClose: () => void;
 }
 
-const BHK_OPTIONS = [
-  "1 BHK",
-  "2 BHK",
-  "3 BHK",
-  "4 BHK",
-  "5+ BHK / Villa",
+const PROJECT_TYPE_OPTIONS = [
+  "Residential",
   "Commercial",
+  "Turnkey",
 ] as const;
 
-const PROJECT_SUGGESTIONS = [
-  "Full Home Interior",
-  "Renovation",
-  "Office / Clinic",
-  "Turnkey Villa",
-] as const;
-
-const STYLE_SUGGESTIONS = [
-  "Modern Gold Luxury",
-  "Minimalist White",
-  "Warm Contemporary",
-  "Classic Royal",
-] as const;
+const BHK_OPTIONS = ["1 BHK", "2 BHK", "3 BHK"] as const;
 
 export function BookingModal({ open, preset, onClose }: BookingModalProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [bhk, setBhk] = useState<string>("3 BHK");
-  const [scope, setScope] = useState<string>("Full Home Interior");
-  const [stylePref, setStylePref] = useState<string>("Modern Gold Luxury");
-  const [city, setCity] = useState("Mumbai");
-  const [projectType, setProjectType] = useState("Private Residence");
+  const [scope, setScope] = useState<string>("Residential");
+  const [city, setCity] = useState<string>(BRAND.cities[0]);
+  const [projectType, setProjectType] = useState("Residential Turnkey");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -253,10 +267,12 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
 
   useEffect(() => {
     if (open) {
-      const nextType = preset?.projectType ?? "Private Residence";
+      const nextType = preset?.projectType ?? "Residential";
       setProjectType(nextType);
       if (nextType.toLowerCase().includes("commercial")) {
-        setBhk("Commercial");
+        setScope("Commercial");
+      } else if (nextType.toLowerCase().includes("turnkey")) {
+        setScope("Turnkey");
       }
       setNotes(preset?.notes ?? "");
       setSubmitted(false);
@@ -275,8 +291,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
         `Email: ${email}`,
         `Phone / WhatsApp: ${phone || "Not provided"}`,
         `Configuration / BHK: ${bhk}`,
-        `Scope Suggestion: ${scope}`,
-        `Style Preference: ${stylePref}`,
+        `Project Type: ${scope}`,
         `Preferred City: ${city}`,
         `Commission Focus: ${projectType}`,
         `Source: ${preset?.source ?? "Website"}`,
@@ -294,45 +309,65 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitting(true);
     setErrorMsg("");
 
-    try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(BRAND.bookingEmail)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            _subject: `New Consultation Booking — ${bhk} · ${name} (${city})`,
-            _template: "table",
-            _captcha: "false",
-            Name: name,
-            Email: email,
-            Phone: phone || "Not provided",
-            Configuration_BHK: bhk,
-            Scope: scope,
-            Style_Preference: stylePref,
-            City: city,
-            Commission: projectType,
-            Source: preset?.source ?? "Website",
-            Notes: notes || "None",
-          }),
-        }
-      );
+    if (!name.trim()) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+    if (!phone.trim() || phone.replace(/\D/g, "").length < 8) {
+      setErrorMsg("Please enter a valid phone or WhatsApp number.");
+      return;
+    }
+    if (!email.trim() || !email.includes("@")) {
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
 
-      if (response.ok) {
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("/api/book", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          bhk,
+          scope,
+          stylePref: "Turnkey Interior Design",
+          city,
+          projectType: scope,
+          source: preset?.source ?? "Website",
+          notes: notes.trim() || "None",
+        }),
+      });
+
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        needsActivation?: boolean;
+        message?: string;
+      } | null;
+
+      if (response.ok && result?.ok) {
         setDeliveryMode("sent");
         setSubmitted(true);
       } else {
+        setErrorMsg(
+          result?.message ||
+            "Could not send automatically right now. Please tap below to send via email."
+        );
         setDeliveryMode("fallback");
         setSubmitted(true);
       }
     } catch {
+      setErrorMsg(
+        "Network error while submitting. Please tap below to send via email or WhatsApp."
+      );
       setDeliveryMode("fallback");
       setSubmitted(true);
     } finally {
@@ -381,8 +416,8 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                 </div>
                 <span className="mt-6 block text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7A5610]">
                   {deliveryMode === "sent"
-                    ? "Dispatched to Studio Email"
-                    : "Ready to Send via Email"}
+                    ? "Booking Confirmed"
+                    : "Action Needed"}
                 </span>
                 <h3 className="mt-2 font-serif text-[32px] font-light text-[#140F05] sm:text-[36px]">
                   Thank You, {name.split(" ")[0]}.
@@ -392,21 +427,14 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                     <>
                       Your <span className="font-semibold text-[#140F05]">{bhk}</span> brief
                       for <span className="font-semibold text-[#140F05]">{projectType}</span>{" "}
-                      has been emailed to{" "}
-                      <span className="font-semibold text-[#140F05]">
-                        {BRAND.bookingEmail}
-                      </span>
-                      . Our {city} desk will reply within 24 hours.
+                      has been sent directly to our studio desk. Our{" "}
+                      <span className="font-semibold text-[#140F05]">{city}</span> team will
+                      reply within 24 hours.
                     </>
                   ) : (
                     <>
-                      Tap below to dispatch your{" "}
-                      <span className="font-semibold text-[#140F05]">{bhk}</span> brief
-                      straight to{" "}
-                      <span className="font-semibold text-[#140F05]">
-                        {BRAND.bookingEmail}
-                      </span>
-                      .
+                      {errorMsg ||
+                        "Please tap below to send your brief directly to our studio team."}
                     </>
                   )}
                 </p>
@@ -429,6 +457,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
               </div>
             ) : (
               <form
+                noValidate
                 onSubmit={handleSubmit}
                 className="relative z-10 flex min-h-0 flex-1 flex-col"
               >
@@ -446,12 +475,41 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                   </p>
 
                   <div className="mt-5 space-y-3.5">
-                    {/* BHK / Space Configuration Selector */}
+                    {/* Only Project Type: Residential, Commercial, Turnkey */}
                     <div>
                       <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
-                        Select Configuration (BHK / Space)
+                        Select Service Type
                       </label>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      <div className="grid grid-cols-3 gap-2">
+                        {PROJECT_TYPE_OPTIONS.map((item) => {
+                          const active = scope === item;
+                          return (
+                            <button
+                              key={item}
+                              type="button"
+                              onClick={() => {
+                                setScope(item);
+                                setProjectType(item);
+                              }}
+                              className={`min-h-[42px] px-2.5 py-2 text-[11.5px] font-semibold tracking-[0.04em] transition-colors cursor-pointer ${
+                                active
+                                  ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
+                                  : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
+                              }`}
+                            >
+                              {item}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Only Configuration: 1 BHK, 2 BHK, 3 BHK */}
+                    <div>
+                      <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
+                        Select BHK
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
                         {BHK_OPTIONS.map((option) => {
                           const active = bhk === option;
                           return (
@@ -459,65 +517,13 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                               key={option}
                               type="button"
                               onClick={() => setBhk(option)}
-                              className={`min-h-[42px] px-2.5 py-2 text-[11px] font-semibold tracking-[0.06em] transition-colors cursor-pointer ${
+                              className={`min-h-[42px] px-2.5 py-2 text-[11.5px] font-semibold tracking-[0.06em] transition-colors cursor-pointer ${
                                 active
                                   ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
                                   : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
                               }`}
                             >
                               {option}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Suggested Scope Selector */}
-                    <div>
-                      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
-                        Suggested Project Type (Tap to Select)
-                      </label>
-                      <div className="flex flex-wrap gap-2">
-                        {PROJECT_SUGGESTIONS.map((item) => {
-                          const active = scope === item;
-                          return (
-                            <button
-                              key={item}
-                              type="button"
-                              onClick={() => setScope(item)}
-                              className={`min-h-[34px] px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
-                                active
-                                  ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
-                                  : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
-                              }`}
-                            >
-                              {item}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Suggested Style Preference */}
-                    <div>
-                      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
-                        Suggested Style Direction
-                      </label>
-                      <div className="flex flex-wrap gap-2">
-                        {STYLE_SUGGESTIONS.map((item) => {
-                          const active = stylePref === item;
-                          return (
-                            <button
-                              key={item}
-                              type="button"
-                              onClick={() => setStylePref(item)}
-                              className={`min-h-[34px] px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
-                                active
-                                  ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
-                                  : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
-                              }`}
-                            >
-                              {item}
                             </button>
                           );
                         })}
@@ -622,7 +628,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                       )}
                     </button>
                     <p className="mt-2 text-center text-[10px] font-medium tracking-[0.12em] text-[#4B3914]">
-                      Sent directly to {BRAND.bookingEmail}
+                      Our studio desk responds within 24 hours
                     </p>
                   </div>
                 </div>

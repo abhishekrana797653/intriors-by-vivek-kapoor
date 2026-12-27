@@ -65,10 +65,10 @@ export const CARD_STACK_CONFIG = {
 } as const;
 
 export const LENIS_CONFIG = {
-  lerp: 0.068,
-  duration: 1.35,
-  wheelMultiplier: 0.92,
-  touchMultiplier: 1.15,
+  lerp: 0.1,
+  duration: 1.05,
+  wheelMultiplier: 1.0,
+  touchMultiplier: 1.05,
   smoothWheel: true,
   syncTouch: false,
 } as const;

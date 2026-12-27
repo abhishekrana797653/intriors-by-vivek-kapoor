@@ -10,6 +10,7 @@ import { EditorialPlate } from "./EditorialPlate";
 interface CardStackProjectsProps {
   images: Record<string, string>;
   onOpenBooking: (preset?: { source?: string; projectType?: string }) => void;
+  showSectionCtas?: boolean;
 }
 
 interface SingleStackCardProps {
@@ -77,7 +78,7 @@ function StackCard({
         <div className="bg-gold-hairline h-[2px] w-full" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Image Column */}
+          {/* Image Column — Full Widescreen Luxury Scale */}
           <button
             type="button"
             onClick={onOpenCaseStudy}
@@ -96,7 +97,7 @@ function StackCard({
             </div>
           </button>
 
-          {/* Editorial Specification Column — Rotating Premium Luxury Tone */}
+          {/* Editorial Specification Column — Full Widescreen Luxury Scale */}
           <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5 lg:p-11">
             <div>
               <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${theme.divider} pb-4 text-[10px] font-medium uppercase tracking-[0.24em] ${theme.muted}`}>
@@ -157,6 +158,7 @@ function StackCard({
 export function CardStackProjects({
   images,
   onOpenBooking,
+  showSectionCtas = true,
 }: CardStackProjectsProps) {
   const stackRef = useRef<HTMLDivElement>(null);
   const [activeProjectIdx, setActiveProjectIdx] = useState<number | null>(null);
@@ -197,12 +199,12 @@ export function CardStackProjects({
             data-aos-delay="90"
             className="max-w-[390px] text-[14px] font-light leading-[1.75] text-[#404040]"
           >
-            Scroll smoothly to glide through our stacked monograph cards, or click any
-            commission to open its full architectural case study.
+            Scroll smoothly through our 4 signature works, or click any card to inspect
+            its architectural case study.
           </p>
         </div>
 
-        {/* Sticky Card Stack Track */}
+        {/* Full Widescreen Sticky Card Stack Track */}
         <div ref={stackRef} className="relative pb-6">
           {STACK_PROJECTS.map((project, idx) => {
             const slotKey = project.image
@@ -222,23 +224,18 @@ export function CardStackProjects({
           })}
         </div>
 
-        {/* Smooth In-Page Links to Portfolio Images & Trust Reviews Below */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href="#portfolio"
-            className="btn-gold-primary inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em]"
-          >
-            <span>Explore Portfolio Gallery</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href="#reviews"
-            className="inline-flex items-center justify-center gap-2 border border-[#0F1829] bg-[#0F1829] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2DC84] transition-colors hover:bg-[#19263F]"
-          >
-            <span>Trust &amp; Google Reviews</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
+        {/* See Our Portfolio Action Below 4 Stacked Commissions (Trust Button Removed Per Request) */}
+        {showSectionCtas ? (
+          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="#portfolio-showcase"
+              className="btn-gold-primary inline-flex items-center justify-center gap-2 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.22em]"
+            >
+              <span>See Our Portfolio</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        ) : null}
       </div>
 
       {/* Case Study Monograph Drawer (Studio KO / Kelly Wearstler Style) */}

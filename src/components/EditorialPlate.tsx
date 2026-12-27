@@ -356,6 +356,7 @@ function renderArchitecturalPlate(slot: string) {
         </svg>
       );
 
+    case "principal-vivek":
     case "principal-ananya":
     case "principal-vikram":
     case "principal-elena": {

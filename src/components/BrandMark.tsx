@@ -11,10 +11,10 @@ export function BrandMark({ logoSrc, size = 38, className = "" }: BrandMarkProps
     return (
       <img
         src={logoSrc}
-        alt="interior design studio emblem"
+        alt="Interiors by Vivek Kapoor IVK logo"
         width={size}
         height={size}
-        className={`object-contain object-center mix-blend-multiply ${className}`}
+        className={`rounded-full object-cover object-center ${className}`}
       />
     );
   }
